@@ -1,0 +1,39 @@
+{
+  "name": "magpie-agent-bamboo",
+  "version": "0.1.0",
+  "description": "Choose a model in Magpie and confirm it in Bamboo Agent or Bodhi on the same computer.",
+  "author": "bigduu",
+  "license": "MIT",
+  "homepage": "https://github.com/bigduu/magpie-agent-bamboo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bigduu/magpie-agent-bamboo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bigduu/magpie-agent-bamboo/issues"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-agent",
+    "bamboo",
+    "bamboo-agent",
+    "bodhi"
+  ],
+  "type": "module",
+  "files": [
+    "bamboo.agent.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "magpie": {
+    "agent": "./bamboo.agent.js",
+    "name": "Bamboo Agent",
+    "summary": {
+      "en": "Pick a model in Magpie. Review the gateway and protocol in Bamboo or Bodhi before applying it to new chats.",
+      "zh": "在 Magpie 里为 Bamboo 选模型，在 Bamboo 或 Bodhi 核对网关和协议后，按需设为新聊天的默认模型。"
+    }
+  }
+}
