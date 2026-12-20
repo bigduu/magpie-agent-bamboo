@@ -1,14 +1,15 @@
 // Evaluated by Magpie's embedded JavaScript engine. No imports, host APIs, or network.
 export const agent = {
   id: 'bamboo',
-  name: 'Bamboo (confirm in Bamboo)',
+  name: 'Bamboo',
+  icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0iIzA4NjU0OSIvPgogIDxwYXRoIGZpbGw9IiNlY2ZmYzIiIGQ9Ik0xMCA1NWw1LTE3IDEwIDItNCAxN3ptNi0yMSA1LTE2IDkgMi00IDE2em02LTIwIDItNyA5IDItMiA3eiIvPgogIDxwYXRoIGZpbGw9IiNhOGVmNjkiIGQ9Ik0yOSAzM1EzMCAxMiA1NSAxMCA0OSAyOSAyOSAzM1oiLz4KICA8cGF0aCBmaWxsPSIjNjBkZmExIiBkPSJNMjggMzdRNDkgMzAgNTYgNTEgMzcgNTIgMjggMzdaIi8+Cjwvc3ZnPgo=',
   bin: 'bamboo',
   dir: '~/.bamboo',
   config: '~/.config/magpie-bamboo/selection.json',
   format: 'json',
   model: 'model',
   ua: ['bamboo'],
-  notice: 'Confirm model changes in Bamboo. Switching off here keeps applied settings. 请在 Bamboo 确认模型变更。在此关闭不会撤销已应用的设置。',
+  // Magpie repeats a static notice on every switch. Bamboo owns first-time review.
 };
 
 function loopbackOrigin(value) {
