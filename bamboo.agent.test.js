@@ -9,6 +9,16 @@ const input = (model = {}, url = 'http://127.0.0.1:3425') => ({
   agent: { config: '/untrusted/path' },
 });
 
+test('Magpie lists Bamboo with its bundled icon and no recurring setup notice', () => {
+  const { magpie } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)));
+  const svg = readFileSync(new URL('./bamboo.svg', import.meta.url));
+  assert.equal(agent.name, 'Bamboo');
+  assert.equal(magpie.name, agent.name);
+  assert.equal(agent.icon, 'data:image/svg+xml;base64,' + svg.toString('base64'));
+  assert.equal(magpie.icon, agent.icon);
+  assert.equal(agent.notice, undefined);
+});
+
 test('selection declares a dedicated file and yields exactly four secret-free, dotted keys', () => {
   const selected = connect(input({ native_endpoints: [
     '/v1/chat/completions', '/v1/responses', '/v1/messages',
@@ -25,8 +35,6 @@ test('selection declares a dedicated file and yields exactly four secret-free, d
   });
   assert.equal(agent.config, '~/.config/magpie-bamboo/selection.json');
   assert.equal(agent.model, 'model');
-  assert.match(agent.notice, /confirm/i);
-  assert.match(agent.notice, /off/i);
   assert.doesNotMatch(JSON.stringify(selected), /sensitive|untrusted|vendor\/key/);
 });
 
